@@ -1,366 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="260" viewBox="0 0 800 260" role="img" aria-labelledby="title description">
+  <title id="title">Тюлень под северным сиянием</title>
+  <desc id="description">Серебристый пятнистый тюлень плывёт у тёмного берега. Над горами переливается северное сияние, в воде отражается луна.</desc>
   <defs>
     <style>
-      /* Aurora Borealis Animation */
-      @keyframes auroraWave1 {
-        0%, 100% { transform: translateX(0) rotate(0deg); opacity: 0.6; }
-        50% { transform: translateX(30px) rotate(1deg); opacity: 0.85; }
+      @keyframes drift { 50% { transform: translate(9px, -3px); } }
+      @keyframes bob { 50% { transform: translate(2px, -3px) rotate(-0.7deg); } }
+      @keyframes blink { 0%, 49%, 53%, 100% { transform: scaleY(1); } 51% { transform: scaleY(0.08); } }
+      @keyframes paddle { 50% { transform: rotate(5deg); } }
+      @keyframes ripple { 50% { transform: translateX(4px); opacity: 0.6; } }
+      .aurora { animation: drift 12s ease-in-out infinite; }
+      .seal { transform-origin: 360px 161px; animation: bob 6s ease-in-out infinite; }
+      .eye { transform-box: fill-box; transform-origin: center; animation: blink 6.5s infinite; }
+      .flipper { transform-origin: 370px 153px; animation: paddle 5s ease-in-out infinite; }
+      .ripples { animation: ripple 7s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .aurora, .seal, .eye, .flipper, .ripples { animation: none; }
       }
-      @keyframes auroraWave2 {
-        0%, 100% { transform: translateX(0) rotate(0deg); opacity: 0.5; }
-        50% { transform: translateX(-25px) rotate(-0.8deg); opacity: 0.75; }
-      }
-      @keyframes auroraWave3 {
-        0%, 100% { transform: translateX(0) rotate(0deg); opacity: 0.45; }
-        50% { transform: translateX(20px) rotate(0.5deg); opacity: 0.7; }
-      }
-      @keyframes auroraPulse {
-        0%, 100% { opacity: 0.4; }
-        50% { opacity: 0.8; }
-      }
-
-      /* Seal Animation — SYNCED with waves (6s) */
-      @keyframes floatSeal {
-        0%, 100% { transform: translateY(0px) rotate(0deg); }
-        25% { transform: translateY(-5px) rotate(0.8deg); }
-        50% { transform: translateY(-8px) rotate(1.5deg); }
-        75% { transform: translateY(-4px) rotate(0.5deg); }
-      }
-      @keyframes breathe {
-        0%, 100% { transform: scaleX(1) scaleY(1); }
-        50% { transform: scaleX(1.01) scaleY(0.99); }
-      }
-      @keyframes flipperStroke {
-        0%, 100% { transform: rotate(-4deg); }
-        35% { transform: rotate(-16deg); }
-        70% { transform: rotate(-8deg); }
-      }
-      @keyframes doubleBlink {
-        0%, 45%, 49%, 53%, 100% { transform: scaleY(1); }
-        47% { transform: scaleY(0.1); }
-        51% { transform: scaleY(0.15); }
-      }
-      @keyframes whiskerSway {
-        0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(2deg); }
-      }
-
-      /* Bubble Trajectories */
-      @keyframes bubbleRise1 {
-        0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
-        15% { opacity: 0.7; }
-        50% { transform: translate(8px, -30px) scale(0.95); }
-        100% { transform: translate(-4px, -65px) scale(1.15); opacity: 0; }
-      }
-      @keyframes bubbleRise2 {
-        0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
-        20% { opacity: 0.6; }
-        55% { transform: translate(-10px, -25px) scale(1); }
-        100% { transform: translate(6px, -55px) scale(1.2); opacity: 0; }
-      }
-      @keyframes bubbleRise3 {
-        0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
-        18% { opacity: 0.75; }
-        50% { transform: translate(5px, -22px) scale(1.05); }
-        100% { transform: translate(-8px, -60px) scale(1.25); opacity: 0; }
-      }
-
-      /* Water Reflections */
-      @keyframes reflectionShimmer {
-        0%, 100% { opacity: 0.15; }
-        50% { opacity: 0.45; }
-      }
-
-      .aurora-layer-1 { animation: auroraWave1 7s ease-in-out infinite; }
-      .aurora-layer-2 { animation: auroraWave2 9s ease-in-out infinite; }
-      .aurora-layer-3 { animation: auroraWave3 11s ease-in-out infinite; }
-      .aurora-glow { animation: auroraPulse 4s ease-in-out infinite; }
-
-      .seal-group {
-        animation: floatSeal 6s ease-in-out infinite;
-        transform-origin: 360px 145px;
-        transform-box: view-box;
-      }
-      .seal-body {
-        animation: breathe 3.4s ease-in-out infinite;
-        transform-origin: 360px 140px;
-        transform-box: view-box;
-      }
-      .flipper-front {
-        animation: flipperStroke 2.6s ease-in-out infinite;
-        transform-origin: 400px 150px;
-        transform-box: view-box;
-      }
-      .eye-side {
-        animation: doubleBlink 5.5s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-      .whiskers {
-        animation: whiskerSway 3.8s ease-in-out infinite;
-        transform-origin: 462px 106px;
-        transform-box: view-box;
-      }
-      .reflection {
-        animation: reflectionShimmer 3.5s ease-in-out infinite;
-      }
-
-      .b1 { animation: bubbleRise1 3.8s ease-in-out infinite; }
-      .b2 { animation: bubbleRise2 4.6s ease-in-out 1.4s infinite; }
-      .b3 { animation: bubbleRise3 4.1s ease-in-out 2.3s infinite; }
-      .b4 { animation: bubbleRise1 4.9s ease-in-out 0.6s infinite; }
-      .b5 { animation: bubbleRise2 3.5s ease-in-out 3s infinite; }
     </style>
-
-    <!-- Background Gradient -->
-    <radialGradient id="bgGrad" cx="50%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#0a1628"/>
-      <stop offset="60%" stop-color="#050d1a"/>
-      <stop offset="100%" stop-color="#020509"/>
+    <clipPath id="frame"><rect width="800" height="260" rx="12"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#081329"/><stop offset=".58" stop-color="#183047"/><stop offset="1" stop-color="#597278"/>
+    </linearGradient>
+    <linearGradient id="veil" x1=".12" y1="0" x2=".83" y2=".8">
+      <stop stop-color="#74ffda" stop-opacity="0"/><stop offset=".35" stop-color="#57dfc2" stop-opacity=".08"/>
+      <stop offset=".73" stop-color="#51e5bf" stop-opacity=".58"/><stop offset="1" stop-color="#8c9bfa" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="ribbon">
+      <stop stop-color="#6fffc1" stop-opacity="0"/><stop offset=".25" stop-color="#91f7cf"/>
+      <stop offset=".58" stop-color="#71dbcf"/><stop offset=".82" stop-color="#ababed"/><stop offset="1" stop-color="#bd9de8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#375868"/><stop offset=".17" stop-color="#203e51"/><stop offset=".72" stop-color="#11293e"/><stop offset="1" stop-color="#0a1d30"/>
+    </linearGradient>
+    <linearGradient id="fur" x1=".32" y1=".01" x2=".58" y2=".96">
+      <stop stop-color="#d9e3dd"/><stop offset=".23" stop-color="#c0cfca"/><stop offset=".55" stop-color="#8fa6a8"/><stop offset=".82" stop-color="#607d88"/><stop offset="1" stop-color="#425d70"/>
+    </linearGradient>
+    <linearGradient id="bib" x1=".65" y1=".05" x2=".33" y2="1">
+      <stop stop-color="#f6efdb"/><stop offset=".44" stop-color="#d7dbcc"/><stop offset="1" stop-color="#829ba3"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#9aafb0"/><stop offset=".46" stop-color="#77929b"/><stop offset="1" stop-color="#3a5669"/>
+    </linearGradient>
+    <radialGradient id="moonHalo">
+      <stop stop-color="#e4f6e5" stop-opacity=".25"/><stop offset="1" stop-color="#c2eede" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Aurora Gradients -->
-    <linearGradient id="aurora1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00ff88" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#00ff88" stop-opacity="0.6"/>
-      <stop offset="50%" stop-color="#00ccff" stop-opacity="0.8"/>
-      <stop offset="70%" stop-color="#8b5cf6" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
-    </linearGradient>
-
-    <linearGradient id="aurora2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#22d3ee" stop-opacity="0.5"/>
-      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.7"/>
-      <stop offset="75%" stop-color="#ec4899" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
-    </linearGradient>
-
-    <linearGradient id="aurora3" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
-      <stop offset="40%" stop-color="#10b981" stop-opacity="0.4"/>
-      <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
-    </linearGradient>
-
-    <radialGradient id="auroraGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00ff88" stop-opacity="0.3"/>
-      <stop offset="50%" stop-color="#00ccff" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Seal Gradients — GRAY with spots -->
-    <linearGradient id="sealSkin" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#d4d4d4"/>
-      <stop offset="40%" stop-color="#a8a8a8"/>
-      <stop offset="80%" stop-color="#787878"/>
-      <stop offset="100%" stop-color="#5a5a5a"/>
-    </linearGradient>
-
-    <linearGradient id="sealBelly" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f5f5f5"/>
-      <stop offset="70%" stop-color="#e0e0e0"/>
-      <stop offset="100%" stop-color="#b8b8b8"/>
-    </linearGradient>
-
-    <linearGradient id="waterDeep" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0f2942"/>
-      <stop offset="40%" stop-color="#0a1a2e"/>
-      <stop offset="100%" stop-color="#030811"/>
-    </linearGradient>
-
-    <!-- Blur Filter for Aurora -->
-    <filter id="auroraBlur" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="8"/>
-    </filter>
-
-    <clipPath id="cardClip">
-      <rect width="800" height="260" rx="12" ry="12"/>
-    </clipPath>
+    <filter id="haze" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+    <path id="back" d="M203 161 C237 155 272 138 300 132 C329 125 351 127 372 119
+      C393 111 399 100 412 89 C420 81 429 77 439 78 C451 78 459 84 465 93
+      C468 98 472 100 478 102 C484 104 486 110 482 114 C480 117 477 119 473 120
+      C469 131 459 140 446 146 C428 155 427 177 405 183 C355 195 264 191 218 178 C209 176 201 171 203 161Z"/>
+    <clipPath id="coat"><use href="#back"/></clipPath>
   </defs>
-
-  <g clip-path="url(#cardClip)">
-    <!-- Dark Background -->
-    <rect width="800" height="260" fill="url(#bgGrad)"/>
-
-    <!-- AURORA BOREALIS -->
-    <g opacity="0.8">
-      <!-- Aurora Glow -->
-      <ellipse class="aurora-glow" cx="400" cy="60" rx="350" ry="80" fill="url(#auroraGlow)"/>
-
-      <!-- Aurora Layer 1 (Green-Blue-Purple) -->
-      <g class="aurora-layer-1" filter="url(#auroraBlur)">
-        <path d="M 50,80 Q 200,40 400,70 T 750,60" stroke="url(#aurora1)" stroke-width="35" fill="none" stroke-linecap="round"/>
-        <path d="M 80,95 Q 230,55 430,85 T 780,75" stroke="url(#aurora1)" stroke-width="28" fill="none" stroke-linecap="round" opacity="0.7"/>
-      </g>
-
-      <!-- Aurora Layer 2 (Cyan-Purple-Pink) -->
-      <g class="aurora-layer-2" filter="url(#auroraBlur)">
-        <path d="M 100,50 Q 300,30 500,60 T 800,45" stroke="url(#aurora2)" stroke-width="32" fill="none" stroke-linecap="round"/>
-        <path d="M 130,70 Q 330,50 530,80 T 830,65" stroke="url(#aurora2)" stroke-width="24" fill="none" stroke-linecap="round" opacity="0.6"/>
-      </g>
-
-      <!-- Aurora Layer 3 (Green-Blue) -->
-      <g class="aurora-layer-3" filter="url(#auroraBlur)">
-        <path d="M 30,110 Q 250,70 450,100 T 850,90" stroke="url(#aurora3)" stroke-width="30" fill="none" stroke-linecap="round"/>
-        <path d="M 60,125 Q 280,85 480,115 T 880,105" stroke="url(#aurora3)" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.5"/>
-      </g>
-
-      <!-- Vertical Aurora Curtains -->
-      <g opacity="0.35" filter="url(#auroraBlur)">
-        <rect x="180" y="30" width="8" height="90" fill="#00ff88" opacity="0.6"/>
-        <rect x="280" y="25" width="10" height="95" fill="#00ccff" opacity="0.5"/>
-        <rect x="420" y="35" width="8" height="85" fill="#a78bfa" opacity="0.55"/>
-        <rect x="560" y="28" width="12" height="92" fill="#22d3ee" opacity="0.5"/>
-        <rect x="680" y="32" width="9" height="88" fill="#8b5cf6" opacity="0.6"/>
-      </g>
+  <g clip-path="url(#frame)">
+    <rect width="800" height="260" fill="url(#sky)"/>
+    <!-- Northern lights and the distant coast -->
+    <g fill="#e0ecf1">
+      <path d="M88 37l1 2.4 2.4.8-2.4.9-1 2.5-.8-2.5-2.5-.9 2.5-.8z M575 32l.7 1.7 1.7.6-1.7.6-.7 1.7-.6-1.7-1.7-.6 1.7-.6z"/>
+      <g opacity=".64"><circle cx="43" cy="65" r=".8"/><circle cx="120" cy="23" r="1"/><circle cx="136" cy="46" r=".7"/><circle cx="231" cy="18" r=".9"/><circle cx="295" cy="32" r=".8"/><circle cx="352" cy="17" r="1"/><circle cx="501" cy="22" r=".8"/><circle cx="607" cy="58" r=".8"/><circle cx="653" cy="21" r=".9"/><circle cx="755" cy="40" r=".8"/><circle cx="773" cy="66" r="1"/></g>
     </g>
-
-    <!-- Full Moon -->
-    <g transform="translate(680, 20)">
-      <circle cx="35" cy="35" r="45" fill="url(#auroraGlow)"/>
-      <circle cx="35" cy="35" r="20" fill="#f0f5f9"/>
-      <circle cx="28" cy="28" r="3.5" fill="#d0d7de" opacity="0.6"/>
-      <circle cx="42" cy="38" r="2.8" fill="#d0d7de" opacity="0.5"/>
-      <circle cx="38" cy="24" r="1.8" fill="#d0d7de" opacity="0.4"/>
+    <g class="aurora">
+      <path d="M-30 106 C67 117 114 54 200 74 S353 122 444 55 S569 42 625 48 S713 18 780 23" fill="none" stroke="url(#ribbon)" stroke-width="23" opacity=".57" filter="url(#haze)"/>
+      <path d="M-30 106 C68 115 114 54 200 74 S353 122 444 55 S569 42 625 48 S713 18 780 23
+        C714 27 679 8 619 9 S518 -12 451 18 S363 68 297 63 S215 35 163 39 S67 95 -30 88Z" fill="url(#veil)"/>
+      <path d="M-30 106 C67 117 114 54 200 74 S353 122 444 55 S569 42 625 48 S713 18 780 23" fill="none" stroke="url(#ribbon)" stroke-width="1.4" opacity=".56"/>
+      <path d="M-40 92 C54 111 123 39 205 60 S353 103 427 52 S529 9 572 18" fill="none" stroke="url(#ribbon)" stroke-width="4" opacity=".22" filter="url(#haze)"/>
     </g>
-
-    <!-- GRAY SPOTTED SEAL -->
-    <g class="seal-group">
-      <g class="seal-body">
-        <!-- Main Body — GRAY -->
-        <path d="M 470,115
-                 C 478,104 470,88 454,82
-                 C 436,76 414,80 395,92
-                 C 362,110 315,122 270,138
-                 C 245,148 228,148 212,142
-                 C 202,146 206,160 220,165
-                 C 240,170 268,172 298,178
-                 C 345,185 420,182 450,166
-                 C 468,154 475,134 470,115 Z" fill="url(#sealSkin)"/>
-
-        <!-- White Belly -->
-        <path d="M 278,166
-                 C 318,160 368,152 420,154
-                 C 448,155 456,162 442,172
-                 C 416,182 338,180 278,166 Z" fill="url(#sealBelly)"/>
-
-        <!-- DARK SPOTS (Spotted Seal Pattern) -->
-        <g fill="#2a2a2a" opacity="0.75">
-          <!-- Back spots -->
-          <ellipse cx="320" cy="128" rx="4.5" ry="3" transform="rotate(-15 320 128)"/>
-          <ellipse cx="340" cy="120" rx="6" ry="3.5" transform="rotate(-10 340 120)"/>
-          <ellipse cx="360" cy="112" rx="4" ry="2.5" transform="rotate(-5 360 112)"/>
-          <ellipse cx="380" cy="104" rx="6" ry="3.5" transform="rotate(-3 380 104)"/>
-          <ellipse cx="402" cy="98" rx="4.5" ry="2.8" transform="rotate(2 402 98)"/>
-          <ellipse cx="425" cy="94" rx="4" ry="2.5" transform="rotate(8 425 94)"/>
-
-          <!-- Mid-body spots -->
-          <ellipse cx="295" cy="142" rx="3.5" ry="2.2" transform="rotate(-20 295 142)"/>
-          <ellipse cx="325" cy="138" rx="4" ry="2.5" transform="rotate(-12 325 138)"/>
-          <ellipse cx="355" cy="130" rx="5.5" ry="3" transform="rotate(-5 355 130)"/>
-          <ellipse cx="388" cy="124" rx="4" ry="2.5" transform="rotate(5 388 124)"/>
-          <ellipse cx="420" cy="120" rx="3.5" ry="2" transform="rotate(12 420 120)"/>
-
-          <!-- Tail area spots -->
-          <circle cx="265" cy="148" r="2"/>
-          <circle cx="245" cy="150" r="1.5"/>
+    <circle cx="687" cy="52" r="47" fill="url(#moonHalo)"/>
+    <circle cx="687" cy="52" r="15.5" fill="#f8f1d6"/>
+    <path d="M679 39c-6 6-5 16 1 21 5 5 12 6 18 2a15.5 15.5 0 0 1-19-23z" fill="#d8dfcd"/>
+    <path d="M0 145l46-17 23 5 59-26 23 10 17-5 55 26 30-8 45 12 88-11 38 7 36-18 26 6 44-31 28 10 13-6 57 27 33-13 13 4 55-31 22 10 15-2 38 17 36-11v53H0z" fill="#354958"/>
+    <path d="M88 125l40-18 23 10-17-4-7 1-5 5 2-6z M502 115l28-20 28 10-20-5-6 3 2-4z M691 108l38-22 22 10-19-5-12 10 4-9z" fill="#8a9ba2" opacity=".75"/>
+    <path d="M0 145l60-8 29 3 44-12 43 7 24-2 86 14 76-7 58 3 59-11 31 2 35-7 66 10 56-5 33 4 70-13 30 4v28H0z" fill="#233d4b"/>
+    <path d="M0 145 Q115 141 225 146 T450 144 T650 144 T800 141 V260 H0Z" fill="url(#sea)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M8 148q55-3 100 0m21 1 53-1m367 0 70-2m104 1 65-2 M13 165q30-2 62 0m26 1 41-1m407-8 52-1m143 5 43-1" stroke="#8bafaf" opacity=".35"/>
+      <path d="M678 146h16m-22 4 29-1m-35 5 43-1m-56 6 35-1m8 0 20-1m-51 7 39-1m-53 8 26-.5m9-.5 34-1m-60 9 29-.5" stroke="#e5e4c8" stroke-width="1.4" opacity=".56"/>
+      <path d="M40 198q29-3 54-2m32 5q18-2 37-1m357-2 27-1m-16 17q37-3 61-2m40 13 31-1M70 238q36-4 65-3m91 3 41-1m97-9q24-2 55-1m290-24 42-1" stroke="#608d95" opacity=".38"/>
+    </g>
+    <!-- The paired hind flippers and the body move together. -->
+    <g class="seal">
+      <path d="M232 164 C213 161 200 150 183 143 Q170 138 173 146 C175 155 192 169 208 174
+        C186 174 172 168 157 168 Q150 169 157 175 C176 187 208 187 234 177Z" fill="url(#fin)" stroke="#425e6b" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M178 146q16 16 32 23m-50 3q23 10 44 9" fill="none" stroke="#c1d4cd" opacity=".56" stroke-linecap="round"/>
+      <use href="#back" fill="url(#fur)"/>
+      <g clip-path="url(#coat)">
+        <path d="M194 173 C259 178 313 167 360 161 C400 157 421 144 435 125
+          C442 117 451 113 461 109 Q468 105 479 105 L492 130 454 191 227 204Z" fill="url(#bib)"/>
+        <g fill="#506a77" opacity=".56">
+          <path d="M245 156q6-5 10-3t-5 5q-8 2-5-2z M267 148q6-6 11-3t-4 6q-10 3-7-3z M284 153q3-5 7-4t-2 5q-6 3-5-1z M303 140q7-6 12-3t-6 6q-11 2-6-3z M326 146q5-6 9-4t-2 6q-7 4-7-2z M342 133q7-4 10-2t-5 5q-8 1-5-3z M359 142q4-5 9-5t-1 6q-8 4-8-1z M382 126q3-7 8-7t0 7q-6 6-8 0z M397 111q0-6 4-8t2 4q-3 8-6 4z"/>
+          <ellipse cx="257" cy="161" rx="2" ry="1.4"/><ellipse cx="292" cy="144" rx="2.8" ry="1.6"/><ellipse cx="315" cy="153" rx="3.1" ry="1.6"/><ellipse cx="350" cy="151" rx="2.7" ry="1.5"/><circle cx="373" cy="131" r="1.8"/><ellipse cx="395" cy="133" rx="2" ry="1.4"/><circle cx="407" cy="105" r="1.7"/>
         </g>
-
-        <!-- Flipper -->
-        <g class="flipper-front">
-          <path d="M 395,150 C 414,160 424,176 414,184 C 400,188 388,174 390,158 Z" fill="#5a5a5a"/>
-          <path d="M 397,152 C 412,160 420,174 411,180 C 401,184 391,172 393,158 Z" fill="#a8a8a8"/>
-          <path d="M 404,168 Q 410,174 406,178" stroke="#2a2a2a" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <path d="M212 162c42-9 66-24 100-30s47-2 68-15c17-9 24-19 34-28q16-15 33-9" fill="none" stroke="#f4efdc" stroke-width="2.2" opacity=".68"/>
+        <g fill="none" stroke="#e6e9d9" stroke-linecap="round" opacity=".54">
+          <path d="m273 154 5-2m11 5 4-1m10-6 4-2m14-8 5-2m8 14 4-1m11-13 4-2m13-5 4-2m6 9 4-2m15-17 3-3m14-17 2-3m5-5 2-3"/>
         </g>
-
-        <!-- Muzzle Pad (Snout Tip) -->
-        <path d="M 456,98 C 466,96 476,103 473,110 C 468,115 456,114 450,108 Z" fill="#f5f5f5"/>
-
-        <!-- Pink Blush on Cheek Pad -->
-        <ellipse cx="454" cy="104" rx="5.5" ry="3.8" fill="#ff7b72" opacity="0.5"/>
-
-        <!-- SHINY BLACK EYE (Сдвинут вправо к мордочке) -->
-        <g id="seal-eye">
-          <ellipse cx="448" cy="92" rx="4.8" ry="5.2" fill="#000000"/>
-          <!-- Glare Highlights -->
-          <circle cx="446.5" cy="90.5" r="1.8" fill="#ffffff"/>
-          <circle cx="449.5" cy="93.2" r="0.9" fill="#ffffff"/>
-          <!-- Upper Eyelid Arc -->
-          <path d="M 442.5,91 Q 448,86.5 453.5,91" stroke="#2a3a4a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      </g>
+      <g class="flipper">
+        <path d="M364 149 C372 144 383 149 386 156 C391 169 406 175 418 181
+          Q423 185 416 187 C397 189 378 183 366 172 Q357 162 361 154" fill="url(#fin)"/>
+        <path d="M366 150q10-4 17 6m-5 12q15 13 32 16m-38-12q13 12 26 14" fill="none" stroke="#506f7b" stroke-width="1.4" stroke-linecap="round" opacity=".74"/>
+      </g>
+      <!-- Profile: ear opening, eye, whisker pad and nose -->
+      <g transform="translate(109.2 32.76) scale(.74)">
+        <path d="M426 100q-3-2-5 1t1 5" fill="none" stroke="#627d85" stroke-width="2" stroke-linecap="round"/>
+        <path d="M444 85q6-8 15-3" fill="none" stroke="#f1efdd" stroke-width="2.3" stroke-linecap="round"/>
+        <g class="eye">
+          <path d="M446 90q5-9 13-4 1 7-6 9-5 1-7-5z" fill="#20323d"/>
+          <circle cx="454" cy="88" r="3.6" fill="#101b26"/><circle cx="455.5" cy="86.7" r="1.5" fill="#fff9e9"/>
         </g>
-
-        <!-- Nose (Tip of Snout) -->
-        <path d="M 470,99 C 474,97 478,100 475,103 C 473,106 468,104 468,101 Z" fill="#181e24"/>
-        <circle cx="471" cy="99" r="1" fill="#ffffff" opacity="0.9"/>
-
-        <!-- Smile -->
-        <path d="M 462,106 Q 468,109 472,104" stroke="#181e24" stroke-width="2" stroke-linecap="round" fill="none"/>
-
-        <!-- Whiskers -->
-        <g class="whiskers" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" opacity="0.8">
-          <line x1="466" y1="102" x2="488" y2="97"/>
-          <line x1="467" y1="105" x2="491" y2="104"/>
-          <line x1="465" y1="108" x2="487" y2="111"/>
+        <path d="M459 106 C461 98 473 93 485 95 Q497 96 502 103 C504 110 493 117 482 117 Q467 119 460 113" fill="#e2e2d2"/>
+        <path d="M490 95q5-5 13 0 4 4-2 8-4 3-7-1z" fill="#263641"/>
+        <path d="M493 95q4-2 7 0" fill="none" stroke="#a1aeb0" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M499 103q-1 8-8 10-5 2-10 0" fill="none" stroke="#596b70" stroke-width="1.6" stroke-linecap="round"/>
+        <g fill="#788b8b"><circle cx="477" cy="104" r="1.1"/><circle cx="482" cy="103" r="1.1"/><circle cx="486" cy="106" r="1.1"/><circle cx="477" cy="109" r="1"/><circle cx="482" cy="110" r=".9"/></g>
+        <g stroke="#eef2de" stroke-width="1.05" opacity=".9" fill="none" stroke-linecap="round">
+          <path d="M480 103q22-9 44-5m-41 7q25-4 45 2m-46 1q23 0 40 11m-43-9q20 4 33 15"/>
         </g>
       </g>
     </g>
-
-    <!-- Bubbles & Floating Stardust Particles Across Entire Canvas -->
-    <g opacity="0.8">
-      <!-- Left area -->
-      <circle cx="50" cy="215" r="2.2" fill="#79c0ff" class="b1"/>
-      <circle cx="110" cy="200" r="3.0" fill="#00ff88" class="b4"/>
-      <circle cx="170" cy="225" r="1.8" fill="#bc8cff" class="b2"/>
-      <circle cx="230" cy="210" r="2.5" fill="#a5d6ff" class="b5"/>
-
-      <!-- Center area -->
-      <circle cx="290" cy="205" r="3.2" fill="#79c0ff" class="b3"/>
-      <circle cx="350" cy="218" r="2.0" fill="#ec4899" class="b1"/>
-      <circle cx="410" cy="200" r="3.6" fill="#bc8cff" class="b4"/>
-      <circle cx="470" cy="212" r="2.4" fill="#58a6ff" class="b2"/>
-
-      <!-- Right area -->
-      <circle cx="530" cy="222" r="2.8" fill="#00ccff" class="b5"/>
-      <circle cx="600" cy="205" r="2.1" fill="#79c0ff" class="b3"/>
-      <circle cx="670" cy="215" r="3.4" fill="#a78bfa" class="b1"/>
-      <circle cx="740" cy="208" r="2.3" fill="#22d3ee" class="b4"/>
-    </g>
-
-    <!-- OPAQUE WATER LAYER — SYNCED with seal (6s) -->
-    <path fill="url(#waterDeep)">
-      <animate attributeName="d" dur="6s" repeatCount="indefinite"
-        values="M0,172 Q200,162 400,174 T800,168 L800,260 L0,260 Z;
-                M0,176 Q200,182 400,168 T800,175 L800,260 L0,260 Z;
-                M0,174 Q200,166 400,178 T800,172 L800,260 L0,260 Z;
-                M0,172 Q200,162 400,174 T800,168 L800,260 L0,260 Z"/>
-    </path>
-
-    <!-- Secondary Wave Layer -->
-    <path fill="#0a1828" opacity="0.4">
-      <animate attributeName="d" dur="8s" repeatCount="indefinite"
-        values="M0,185 Q200,178 400,188 T800,182 L800,260 L0,260 Z;
-                M0,188 Q200,192 400,184 T800,188 L800,260 L0,260 Z;
-                M0,185 Q200,178 400,188 T800,182 L800,260 L0,260 Z"/>
-    </path>
-
-    <!-- Surface Line -->
-    <path stroke="#79c0ff" stroke-width="1.2" fill="none" opacity="0.5" stroke-linecap="round">
-      <animate attributeName="d" dur="6s" repeatCount="indefinite"
-        values="M0,172 Q200,162 400,174 T800,168;
-                M0,176 Q200,182 400,168 T800,175;
-                M0,174 Q200,166 400,178 T800,172;
-                M0,172 Q200,162 400,174 T800,168"/>
-    </path>
-
-    <!-- Aurora Reflections on Water -->
-    <g stroke="#00ff88" stroke-width="1" stroke-linecap="round" fill="none">
-      <line x1="120" y1="178" x2="180" y2="178" class="reflection" opacity="0.3" style="animation-delay: 0.2s"/>
-      <line x1="280" y1="182" x2="350" y2="182" class="reflection" opacity="0.25" style="animation-delay: 1.2s"/>
-      <line x1="500" y1="180" x2="560" y2="180" class="reflection" opacity="0.3" style="animation-delay: 2s"/>
-      <line x1="580" y1="185" x2="635" y2="185" class="reflection" opacity="0.25" style="animation-delay: 0.5s"/>
+    <!-- Broken surface reflections around the swimmer -->
+    <path d="M116 184q35-8 80-4t94 6q50 3 77-2-40 12-105 7t-105-5z" fill="#2c515e" opacity=".72"/>
+    <g class="ripples" fill="none" stroke-linecap="round">
+      <path d="M112 181q28-5 62-3m6 1q45 0 67 6m9 1q18 3 39 2m67 2q39 0 65-8m7-2 17-2" stroke="#b9d4cc" stroke-width="1.6"/>
+      <path d="M139 189q37-3 66 1m21 5q31 4 62 3m25 1q20 1 35-1m32-3 18-3m29-6 30-5m13-2 16-1" stroke="#6e9da5" stroke-width="1.3"/>
     </g>
   </g>
-
-  <rect x="0.5" y="0.5" width="799" height="259" rx="11.5" fill="none" stroke="#30363d" stroke-width="0.8"/>
 </svg>
