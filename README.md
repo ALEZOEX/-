@@ -22,7 +22,7 @@
 
 [![Дьяволо поднимается по лестнице](.github/assets/diavolo.gif)](https://tenor.com/view/dippio-jojo-diavolo-jojo-diavolo-renatojxd-jojos-bizarre-adventure-jojo-golden-wind-diavolo-gif-16058023)
 
-### Мили тюленьчик
+### Мили тюленьчики
 
 **«Ща один тест допишу и спать»**
 
