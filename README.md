@@ -20,17 +20,18 @@
 
 > Это испытание, прошлое снова бросает мне вызов, и я с ним справлюсь. Чтобы повзрослеть, человек должен преодолеть ошибки юности… Ты ведь и сам так считаешь, Жан-Пьер Польнарефф?
 
-
-<p align="center">
-  <a href="https://tenor.com/view/dippio-jojo-diavolo-jojo-diavolo-renatojxd-jojos-bizarre-adventure-jojo-golden-wind-diavolo-gif-16058023">
-    <img src="https://media1.tenor.com/m/_2pX-83Cb9UAAAAC/dippio-jojo-diavolo-jojo.gif" alt="Дьяволо поднимается по лестнице — This is a test" width="498" />
-  </a>
-</p>
-
+[![Дьяволо поднимается по лестнице](.github/assets/diavolo.gif)](https://tenor.com/view/dippio-jojo-diavolo-jojo-diavolo-renatojxd-jojos-bizarre-adventure-jojo-golden-wind-diavolo-gif-16058023)
 
 ### Мили тюленьчик
 
+**«Ща один тест допишу и спать»**
 
-<p align="center">
-  <img src=".github/assets/seal.svg" alt="Seal" />
-</p>
+[![Сонный тюлень зевает за ноутбуком](.github/assets/seal-coding.gif)](https://tenor.com/view/sappy-seals-seal-cute-kawaii-gif-6429848869046620921)
+
+**Забыл `break`**
+
+[![Тюлень снова и снова крутится в воде](.github/assets/seal-loop.gif)](https://tenor.com/view/spinning-seal-water-funny-gif-5129604)
+
+**Когда все 7 тестов зелёные**
+
+[![Пятнистый тюлень одобрительно хлопает себя по пузу](.github/assets/seal-approved.gif)](https://tenor.com/view/seal-belly-slapping-seal-approved-belly-slapping-seal-approved-belly-slapping-gif-14721406460999746947)
