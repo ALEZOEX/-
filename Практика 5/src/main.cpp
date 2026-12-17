@@ -2,9 +2,9 @@
 #include <bits/stdc++.h>
 
 // Константы для настройки мира
-const unsigned int WORLD_WIDTH  = 50;  // Ширина сетки
-const unsigned int WORLD_HEIGHT = 50;  // Высота сетки
-const unsigned int CELL_SIZE    = 30;  // Размер клетки в пикселях
+const unsigned int WORLD_WIDTH  = 100;  // Ширина сетки
+const unsigned int WORLD_HEIGHT = 100;  // Высота сетки
+const unsigned int CELL_SIZE    = 15;  // Размер клетки в пикселях
 const sf::Color LIVE_COLOR = sf::Color::White;  // Цвет "живых" клеток
 const sf::Color DEAD_COLOR = sf::Color::Black;  // Цвет "мертвых" клеток
 const sf::Color GRID_COLOR = sf::Color::Red;    // Цвет линий сетки
@@ -35,7 +35,7 @@ struct Point {
 void initWorld(std::vector<std::vector<Point>>& world) {
     std::random_device rd;
     std::mt19937 gen(rd());                    // генератор случайных чисел
-    std::uniform_int_distribution<> dis(0, 1); // диапазон: 0 или 1
+    std::uniform_int_distribution<> dis(0, 4); // диапазон: 0 или 1
 
     for (unsigned int y = 0; y < WORLD_HEIGHT; ++y) {
         for (unsigned int x = 0; x < WORLD_WIDTH; ++x) {
