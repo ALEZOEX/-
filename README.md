@@ -44,3 +44,7 @@
 **Я с защиты, пока не спросили, зачем в `PyArg_ParseTuple` две буквы O**
 
 [![Тюлень стремительно съезжает по снегу](.github/assets/seal-escape.gif)](https://tenor.com/view/weddell-seal-weddell-seal-sliding-downhill-gif-21401147)
+
+**Поймал баг, а тот ещё и спорит!**
+
+<img src=".github/assets/seal-bug.png" width="480" alt="Тюлень поймал жука под стакан, а тот кричит «Я фича!»">
