@@ -11,6 +11,7 @@
 | [Практика 5](Практика%205/) | Клеточный автомат «Ассимиляция», правило `B345/S4567`. | [src/main.cpp](Практика%205/src/main.cpp) |
 | [Практика 6](Практика%206/) | Массивы и множества на C++ и Python. Первая задача выбирает чётные элементы массива, вторая — общие элементы двух множеств, которые не делятся на 3. | Массивы: [arrays.cpp](Практика%206/src/arrays.cpp), [arrays.py](Практика%206/src/arrays.py). Множества: [main.cpp](Практика%206/src/main.cpp), [sets.py](Практика%206/src/sets.py). |
 | [Практика 7](Практика%207/) | Лабораторная № 9. Вычисления из первой практики вынесены в функции. GoogleTest проверяет результаты и ошибки при недопустимых значениях. | [Программа — src/main.cpp](Практика%207/src/main.cpp) · [Тесты — tests/calculation_test.cpp](Практика%207/tests/calculation_test.cpp) · [Сборка — CMakeLists.txt](Практика%207/CMakeLists.txt) |
+| [Практика 8](Практика%208/) | Лабораторная № 10, вариант 23. Программа сравнивает время вычисления евклидова расстояния между векторами на чистом Python и в модуле C++ с Python/C API. | [Модуль — src/distance.cpp](Практика%208/src/distance.cpp) · [Сравнение — main.py](Практика%208/main.py) · [Сборка — setup.py](Практика%208/setup.py) |
 
 ## Уютная зона тюленя
 
@@ -35,3 +36,11 @@
 **Когда все 7 тестов зелёные**
 
 [![Пятнистый тюлень одобрительно хлопает себя по пузу](.github/assets/seal-approved.gif)](https://tenor.com/view/seal-belly-slapping-seal-approved-belly-slapping-seal-approved-belly-slapping-gif-14721406460999746947)
+
+**Zed не видит `vectors`, а Python уже посчитал расстояние**
+
+[![Озадаченный тюлень поворачивается к камере](.github/assets/seal-confused.gif)](https://tenor.com/view/seal-seals-seal-of-confusion-confusion-huh-gif-6679477221672033086)
+
+**Я с защиты, пока не спросили, зачем в `PyArg_ParseTuple` две буквы O**
+
+[![Тюлень стремительно съезжает по снегу](.github/assets/seal-escape.gif)](https://tenor.com/view/weddell-seal-weddell-seal-sliding-downhill-gif-21401147)
